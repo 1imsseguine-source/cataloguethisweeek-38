@@ -1,0 +1,315 @@
+/* --- Global Styles & Bold/Colorful Theme --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --primary-color: #FF6B6B; /* Coral */
+    --secondary-color: #4ECDC4; /* Turquoise */
+    --accent-color: #FFE66D; /* Yellow */
+    --bg-color: #F7FFF7; /* Mint Cream */
+    --text-color: #1A535C; /* Dark Teal */
+    --heading-font: 'Poppins', sans-serif;
+    --body-font: 'Poppins', sans-serif;
+    --border-radius: 8px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--body-font);
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+h1 { font-size: 2.8rem; color: var(--primary-color); }
+h2 { font-size: 2.2rem; color: var(--text-color); }
+h3 { font-size: 1.5rem; color: var(--text-color); }
+
+p {
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--secondary-color);
+    text-decoration: underline;
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+    background-color: #fff;
+    padding: 1rem 0;
+    border-bottom: 2px solid #eee;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-title {
+    font-size: 1.7rem;
+    font-weight: 700;
+}
+
+.site-title a {
+    color: var(--text-color);
+    text-decoration: none;
+}
+.site-title a:hover {
+    color: var(--primary-color);
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.main-nav a {
+    font-size: 1rem;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+}
+
+.main-nav a.active, .main-nav a:hover {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+    text-decoration: none;
+}
+
+/* --- Main Content & Layout --- */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 2.5rem 0;
+}
+
+main {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.page-header {
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.page-header p {
+    font-size: 1.1rem;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- Blog Post Listing --- */
+.blog-posts {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+.post-card {
+    background-color: #fff;
+    border: 1px solid #eee;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+.post-card-content {
+    padding: 1.5rem;
+}
+
+.post-card-content h3 {
+    margin-top: 0;
+}
+
+.post-card a.read-more {
+    display: inline-block;
+    margin-top: 1rem;
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+}
+
+.post-card a.read-more:hover {
+    background-color: var(--secondary-color);
+    text-decoration: none;
+}
+
+/* --- Sidebar --- */
+aside {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.widget {
+    margin-bottom: 2.5rem;
+}
+
+.widget-title {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid var(--accent-color);
+    display: inline-block;
+}
+
+.widget ul {
+    list-style: none;
+}
+
+.widget ul li {
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 0.75rem;
+}
+.widget ul li:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.promo-text {
+    background-color: var(--accent-color);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    color: var(--text-color);
+    text-align: center;
+    font-weight: 600;
+}
+
+/* --- Article Page Specifics --- */
+.article-header {
+    margin-bottom: 2.5rem;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1.5rem;
+}
+
+.article-meta {
+    margin-top: 1rem;
+    color: #777;
+    font-size: 0.9rem;
+}
+
+.article-content {
+    font-size: 1.1rem;
+}
+
+.article-content h2 {
+    margin-top: 2.5rem;
+}
+
+.article-content h3 {
+    margin-top: 2rem;
+}
+
+.article-content blockquote {
+    margin: 1.5rem 0;
+    padding: 1.5rem;
+    border-left: 5px solid var(--secondary-color);
+    background-color: var(--bg-color);
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    font-style: italic;
+}
+
+/* --- Call to Action --- */
+.cta-section {
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    padding: 2.5rem;
+    margin: 3rem 0;
+    border-radius: var(--border-radius);
+    text-align: center;
+}
+
+.cta-section h3 {
+    color: #fff;
+}
+
+.cta-button {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.8rem 2rem;
+    background-color: #fff;
+    color: var(--primary-color);
+    font-weight: 700;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.cta-button:hover {
+    background-color: var(--accent-color);
+    transform: scale(1.05);
+    text-decoration: none;
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: var(--text-color);
+    color: #fff;
+    text-align: center;
+    padding: 2.5rem 0;
+    margin-top: 2.5rem;
+}
+
+/* --- Responsive Design --- */
+@media (min-width: 768px) {
+    .blog-posts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .main-layout {
+        grid-template-columns: 2.5fr 1fr;
+    }
+    .article-page-layout {
+        grid-template-columns: 2.5fr 1fr;
+    }
+}
